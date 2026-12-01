@@ -1,0 +1,12 @@
+{
+  "name": "own-skills-marketplace",
+  "description": "Egna skills",
+  "owner": { "name": "krabben77" },
+  "plugins": [
+    {
+      "name": "own-skills",
+      "source": "./",
+      "description": "Egen bas av granskade skills"
+    }
+  ]
+}
