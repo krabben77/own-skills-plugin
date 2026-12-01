@@ -1,10 +1,18 @@
 # Ändringslogg
 
-Senast ändrat: 2026-11-27
+Senast ändrat: 2026-12-01
 
 Format: senaste överst. Varje version listar vad som lagts till, ändrats och
 åtgärdats. Skriv in en rad här för varje ändring som merges. Källa och
 granskning av intagna skills: se `KALLOR.md`.
+
+## 0.3.0 – 2026-12-01
+
+### Ändrat
+- **`github-guide`**: nytt avsnitt "Den fasta rutinen" (gren, commit, push,
+  PR; Niclas gör bara Merge), som gäller i alla appar. Molnflödet hänvisar
+  dit. `references/niclas-setup.md`: `gh` och git-identitet lokalt, beslutet
+  om rutinen, två nya rader i hinderloggen.
 
 ## 0.2.0 – 2026-11-27 (PR #1, väntar på merge)
 
