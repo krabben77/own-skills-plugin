@@ -5,7 +5,7 @@ description: This skill should be used when Niclas asks about GitHub or git, e.g
 
 # GitHub-guide
 
-Senast ändrat: 2026-11-27
+Senast ändrat: 2026-12-01
 
 Niclas är nybörjare på git och GitHub. Målet är att Claude sköter allt han
 inte behöver kunna, och förklarar kort varför när något kräver hans hand.
@@ -20,6 +20,26 @@ rapportera).
    En direkt observation vinner över dokumentationen.
 3. Svara utifrån tabellen nedan. Fakta om produkterna kontrolleras mot
    länkarna i `references/lankar.md` när de kan ha ändrats.
+
+## Den fasta rutinen (gäller alltid, i alla appar)
+
+Beslut 2026-12-01. Samma rutin varje gång, så att Niclas kan lära sig den:
+
+1. Står sessionen på `main` (eller `master`): skapa först grenen
+   `claude/<kort-namn>`, i ett eget kommando. (Molnsessioner har redan en
+   `claude/`-gren.)
+2. Gör commit och push automatiskt när ett block är klart. Commit-meddelanden
+   på svenska.
+3. Öppna en PR och ge Niclas länken med en kort sammanfattning på svenska.
+4. Niclas trycker **Merge** på GitHub. Claude gör aldrig merge; `main` ändras
+   bara den vägen.
+5. Nästa gång: `git switch main && git pull`, och börja om på steg 1.
+
+Begrepp med Niclas: commit (spara), push (skicka upp), merge (godkänna).
+Lokalt stoppar hook-mallen **Protect main** i Claude Dashboard commit, push
+och merge på `main` (installerad globalt 2026-12-01). Stoppas du: följ
+rutinen, kringgå den inte. GitHubs eget skydd för `main` kräver GitHub Pro
+för privata repon och används inte.
 
 ## Vad Claude kan göra, per app
 
@@ -47,9 +67,8 @@ Ska behållas: det är det som ger molnsessioner åtkomst.
 
 ## Arbetsflöde: vanligt kodarbete i molnet
 
-- Arbeta på sessionens `claude/`-gren. Commit, push, öppna utkast-PR.
+- Följ den fasta rutinen ovan. Sessionen har redan sin `claude/`-gren.
 - Förklara PR enkelt: "ett förslag på ändring som du godkänner på GitHub".
-- Merge görs av Niclas, aldrig av Claude.
 
 ## När något går fel
 
@@ -69,7 +88,7 @@ Registrera varje nytt hinder och lösning i `references/niclas-setup.md`
 Niclas behöver inte lära sig: grenar, commits, rebase, merge-konflikter,
 `.gitignore`, PR-mallar. Claude sköter dem och nämner bara resultatet.
 Han behöver känna till: github.com/new, Claude-appens repoåtkomst,
-att godkänna (merga) en PR.
+att godkänna (merga) en PR, och de tre orden i den fasta rutinen.
 
 ## Resurser
 
