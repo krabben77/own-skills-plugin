@@ -4,6 +4,13 @@ Niclas egna Claude Code-plugin: en granskad bas av skills från
 `obra/superpowers` (MIT-licens) plus egna skills. Källa, version och
 skriptgranskning står i `KALLOR.md`. Ändringar över tid: `CHANGELOG.md`.
 
+## Inriktning just nu
+
+- Fokus ligger på dev container: `devcontainer-standard` och det som behövs
+  runt den (till exempel `handoff`).
+- Nya egna skills skrivs på svenska. Bara skills från superpowers-forken är på
+  engelska.
+
 ## Struktur
 
 ```

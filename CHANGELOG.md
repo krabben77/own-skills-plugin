@@ -16,6 +16,8 @@ granskning av intagna skills: se `KALLOR.md`.
   varnar om det är gammalt) och `hooks/handoff-nudge` (Stop: påminner högst en
   gång per läge, blockerar aldrig). `HANDOFF_SKIP=1` stänger av dem.
 - Design: `docs/specs/2026-12-03-handoff-design.md`.
+- README: avsnittet "Inriktning just nu" (fokus på dev container, nya skills
+  på svenska, superpowers-forken på engelska).
 
 ## 0.4.0 – 2026-12-03
 
