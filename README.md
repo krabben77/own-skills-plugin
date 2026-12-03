@@ -4,6 +4,13 @@ Niclas egna Claude Code-plugin: en granskad bas av skills från
 `obra/superpowers` (MIT-licens) plus egna skills. Källa, version och
 skriptgranskning står i `KALLOR.md`. Ändringar över tid: `CHANGELOG.md`.
 
+## Inriktning just nu
+
+- Fokus ligger på dev container: `devcontainer-standard` och det som behövs
+  runt den (till exempel `handoff`).
+- Nya egna skills skrivs på svenska. Bara skills från superpowers-forken är på
+  engelska.
+
 ## Struktur
 
 ```
@@ -24,15 +31,18 @@ skills/
   using-git-worktrees/          isolerad arbetskopia för nytt arbete
   github-guide/                 eget: GitHub/git för Niclas, per app, hinderlogg
   devcontainer-standard/        eget: mall för dev containers (Ubuntu, Node, gh, Claude Code)
+  handoff/                      eget: överlämning per gren i docs/handoff/, fast mall
 ```
 
-Version 0.4.0: sex ursprungliga + sju intagna + två egna skills = 15 skills.
+Version 0.5.0: sex ursprungliga + sju intagna + tre egna skills = 16 skills.
 
 `hooks/hooks.json` kör `hooks/session-start` vid varje sessionsstart
 (startup/clear/compact). Skriptet injicerar en kort, strikt text som säger
 åt modellen att den MÅSTE använda en skill om den rimligen kan passa,
 innan den svarar eller agerar — samma mekanism som superpowers'
 `using-superpowers`, men utan separat meta-skill-fil att hålla i synk.
+Två hooks hör till `handoff`: `hooks/handoff-load` läser in grenens
+överlämning vid start, `hooks/handoff-nudge` påminner när den blivit gammal.
 Claude Code-specifikt: filen heter `session-start` utan `.sh`-ändelse för
 att undvika Claude Codes auto-bash-wrapping av `.sh`-kommandon på Windows.
 

@@ -1,6 +1,6 @@
 # Källor och granskning
 
-Senast ändrat: 2026-11-27
+Senast ändrat: 2026-12-03
 
 ## Källa
 
@@ -86,3 +86,26 @@ Hittat 2026-11-27 under granskningen.
 - Övrigt i `brainstorming`: inga andra utgående anrop (länken till GitHub är en
   klickbar adress, WebSocket går till den egna datorn).
 
+
+## Källa för `handoff` (2026-12-03)
+
+- Plugin: `claude-handoff` av Florian Koch, version 1.0.0, MIT
+  (https://github.com/TheFlow0360/claude-handoff), från Anthropic Directory.
+- Alla filer lästa rad för rad: `skills/handoff/SKILL.md`,
+  `hooks/branch-handoff-load.sh`, `hooks/branch-handoff-nudge.sh`,
+  `hooks/hooks.json`, `README.md`, `CLAUDE.md`, `PRIVACY.md`.
+- Granskning: inga nätverksanrop. Skriver bara i `.git` och `~/.claude/handoff/`.
+  Kräver `jq`.
+- **Ingen fil kopierad.** Skill, mall och hooks är nyskrivna efter källans idé:
+  stämpeln `<!-- commit: -->`, inläsning vid start, påminnelse vid Stop med
+  spärr per läge, `HANDOFF_SKIP`, listan över huvudgrenar.
+- Ändrat mot källan: dokumentet ligger i repot (`docs/handoff/`), inte i
+  `.git`; svensk fast mall med rubriken **Bortvalt**; commits som bara rör
+  `docs/handoff/` räknas inte som ändringar; `jq` är frivilligt.
+- Inte medtaget: workstreams (flera repon), `prune`, egna exclude-filer.
+
+Våra skript (`hooks/handoff-load`, `hooks/handoff-nudge`): bara `git`,
+`sed`, `cat`, valfritt `jq`. Inget nätverk. Skriver bara spärrfilen
+`.git/handoff-nudge/<gren>`. Testade med fixtures: huvudgren, gren utan
+dokument, nytt dokument, ändringar som inte är committade, spärr, commit
+efter stämpel, `HANDOFF_SKIP`, utanför repo. Alla avslutar med 0.

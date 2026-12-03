@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# SessionStart hook (matcher startup|clear): print the current branch's
+# handoff document, docs/handoff/<branch>.md, as context. For SessionStart,
+# plain stdout on exit 0 is added to Claude's context, so no JSON is needed.
+# Every bail path exits 0 silently: never disrupt a session.
+# Idea and trunk exclude list from claude-handoff (Florian Koch, MIT); see KALLOR.md.
+
+set -uo pipefail
+
+cat_payload() {
+  # Read stdin; take cwd from it if jq exists, else fall back (fail open).
+  payload=$(cat 2>/dev/null || true)
+  dir=""
+  if command -v jq >/dev/null 2>&1; then
+    dir=$(printf "%s" "$payload" | jq -r ".cwd // empty" 2>/dev/null || true)
+  fi
+  [ -n "$dir" ] || dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+}
+cat_payload
+[ -n "${HANDOFF_SKIP:-}" ] && exit 0
+command -v git >/dev/null 2>&1 || exit 0
+
+cd "$dir" 2>/dev/null || exit 0
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+branch=$(git -C "$top" rev-parse --abbrev-ref HEAD 2>/dev/null) || exit 0
+
+case "$branch" in
+  HEAD|main|master|dev|develop|trunk|release/*|hotfix/*) exit 0 ;;
+esac
+
+rel="docs/handoff/${branch//\//__}.md"
+note="$top/$rel"
+[ -f "$note" ] || exit 0
+
+# Commits since the stamp that touch anything but the handoff folder.
+rec=$(sed -n '1s/^<!-- commit: \([0-9a-f]\{7,40\}\) -->$/\1/p' "$note")
+n=0
+if [ -n "$rec" ] && git -C "$top" cat-file -e "${rec}^{commit}" 2>/dev/null; then
+  n=$(git -C "$top" rev-list --count "${rec}..HEAD" -- . ':(exclude)docs/handoff' 2>/dev/null || echo 0)
+fi
+
+echo "Handoff för grenen '$branch' ($rel), inläst automatiskt:"
+if [ "$n" -gt 0 ] 2>/dev/null; then
+  echo "VARNING: $n commit(s) sedan dokumentet skrevs. Stäm av mot git log och diffen, och kör own-skills:handoff när läget är klart."
+fi
+echo
+cat "$note"
+exit 0

@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Stop hook: non-blocking reminder (top-level systemMessage, never
+# "decision": "block") to refresh the branch's handoff document once it lags
+# behind: new commits after its stamp, or uncommitted changes. Only when a
+# document exists, and at most once per state (HEAD + dirty), throttled by a
+# small file inside the repo's .git. Exits 0 on every path.
+# Idea from claude-handoff (Florian Koch, MIT); see KALLOR.md.
+
+set -uo pipefail
+
+cat_payload() {
+  # Read stdin; take cwd from it if jq exists, else fall back (fail open).
+  payload=$(cat 2>/dev/null || true)
+  dir=""
+  if command -v jq >/dev/null 2>&1; then
+    dir=$(printf "%s" "$payload" | jq -r ".cwd // empty" 2>/dev/null || true)
+  fi
+  [ -n "$dir" ] || dir="${CLAUDE_PROJECT_DIR:-$PWD}"
+}
+cat_payload
+[ -n "${HANDOFF_SKIP:-}" ] && exit 0
+command -v git >/dev/null 2>&1 || exit 0
+
+cd "$dir" 2>/dev/null || exit 0
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+branch=$(git -C "$top" rev-parse --abbrev-ref HEAD 2>/dev/null) || exit 0
+
+case "$branch" in
+  HEAD|main|master|dev|develop|trunk|release/*|hotfix/*) exit 0 ;;
+esac
+
+safe=${branch//\//__}
+note="$top/docs/handoff/$safe.md"
+[ -f "$note" ] || exit 0
+
+head=$(git -C "$top" rev-parse HEAD 2>/dev/null) || exit 0
+rec=$(sed -n '1s/^<!-- commit: \([0-9a-f]\{7,40\}\) -->$/\1/p' "$note")
+n=0
+if [ -n "$rec" ] && git -C "$top" cat-file -e "${rec}^{commit}" 2>/dev/null; then
+  n=$(git -C "$top" rev-list --count "${rec}..HEAD" -- . ':(exclude)docs/handoff' 2>/dev/null || echo 0)
+fi
+dirty=0
+[ -n "$(git -C "$top" status --porcelain -- . ':(exclude)docs/handoff' 2>/dev/null)" ] && dirty=1
+
+[ "$n" -gt 0 ] 2>/dev/null || [ "$dirty" = 1 ] || exit 0
+
+gitdir=$(git -C "$top" rev-parse --absolute-git-dir 2>/dev/null) || exit 0
+state="$gitdir/handoff-nudge/$safe"
+fp="$head:$dirty"
+[ "$(cat "$state" 2>/dev/null)" = "$fp" ] && exit 0
+mkdir -p "$gitdir/handoff-nudge" 2>/dev/null && printf '%s' "$fp" > "$state" 2>/dev/null
+
+if [ "$n" -gt 0 ] 2>/dev/null; then
+  msg="Handoff för '$branch': $n commit(s) sedan dokumentet skrevs. Kör /handoff för att uppdatera."
+else
+  msg="Handoff för '$branch': ändringar som inte är committade finns inte i dokumentet. Kör /handoff när de är klara."
+fi
+# Branch names may hold characters that need escaping in JSON.
+msg=$(printf '%s' "$msg" | sed 's/\\/\\\\/g; s/"/\\"/g')
+printf '{"systemMessage": "%s"}\n' "$msg"
+exit 0
