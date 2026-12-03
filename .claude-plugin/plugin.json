@@ -1,6 +1,6 @@
 {
   "name": "own-skills",
-  "description": "Egen bas av granskade superpowers-skills (planering, TDD, felsökning, kodgranskning, delegering, worktrees, skill-skrivning) plus github-guide och devcontainer-standard",
-  "version": "0.4.0",
+  "description": "Egen bas av granskade superpowers-skills (planering, TDD, felsökning, kodgranskning, delegering, worktrees, skill-skrivning) plus github-guide, devcontainer-standard och handoff",
+  "version": "0.5.0",
   "license": "MIT"
 }

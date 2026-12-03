@@ -6,6 +6,17 @@ Format: senaste överst. Varje version listar vad som lagts till, ändrats och
 åtgärdats. Skriv in en rad här för varje ändring som merges. Källa och
 granskning av intagna skills: se `KALLOR.md`.
 
+## 0.5.0 – 2026-12-03
+
+### Tillagt
+- **`handoff`**: egen skill. Ett överlämningsdokument per gren i
+  `docs/handoff/<gren>.md`, alltid samma mall (`templates/handoff.md`, svenska
+  rubriker). Bygger på `claude-handoff` (Florian Koch, MIT), se `KALLOR.md`.
+- **Hooks** `hooks/handoff-load` (SessionStart: läser in grenens dokument,
+  varnar om det är gammalt) och `hooks/handoff-nudge` (Stop: påminner högst en
+  gång per läge, blockerar aldrig). `HANDOFF_SKIP=1` stänger av dem.
+- Design: `docs/specs/2026-12-03-handoff-design.md`.
+
 ## 0.4.0 – 2026-12-03
 
 ### Tillagt
