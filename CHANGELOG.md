@@ -1,10 +1,18 @@
 # Ändringslogg
 
-Senast ändrat: 2026-12-01
+Senast ändrat: 2026-12-03
 
 Format: senaste överst. Varje version listar vad som lagts till, ändrats och
 åtgärdats. Skriv in en rad här för varje ändring som merges. Källa och
 granskning av intagna skills: se `KALLOR.md`.
+
+## 0.4.0 – 2026-12-03
+
+### Tillagt
+- **`devcontainer-standard`**: egen skill med mallen `templates/devcontainer.json`
+  (Ubuntu 24.04, Node LTS, GitHub CLI, Claude Code, delade volymer för
+  inloggning). Testad med devcontainer CLI. Design och plan i `docs/specs/`
+  och `docs/plans/` (2026-12-03).
 
 ## 0.3.0 – 2026-12-01
 

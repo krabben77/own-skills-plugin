@@ -23,9 +23,10 @@ skills/
   receiving-code-review/        ta emot granskning utan att blint följa den
   using-git-worktrees/          isolerad arbetskopia för nytt arbete
   github-guide/                 eget: GitHub/git för Niclas, per app, hinderlogg
+  devcontainer-standard/        eget: mall för dev containers (Ubuntu, Node, gh, Claude Code)
 ```
 
-Version 0.2.0: sex ursprungliga + sju intagna + en egen skill = 14 skills.
+Version 0.4.0: sex ursprungliga + sju intagna + två egna skills = 15 skills.
 
 `hooks/hooks.json` kör `hooks/session-start` vid varje sessionsstart
 (startup/clear/compact). Skriptet injicerar en kort, strikt text som säger
