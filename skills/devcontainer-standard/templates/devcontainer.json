@@ -1,0 +1,32 @@
+// Standard för dev containers (own-skills: devcontainer-standard).
+// Design: docs/specs/2026-12-03-devcontainer-standard-design.md
+{
+  // Containern får samma namn som repomappen.
+  "name": "${localWorkspaceFolderBasename}",
+
+  // Microsofts grundavbildning med Ubuntu. Inte Alpine: den krånglar med Node och Claude Code.
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // Färdiga delar som installeras ovanpå avbildningen.
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+
+  // Volymer som delas av alla projekt: logga in en gång, kvar efter ombyggnad.
+  "mounts": [
+    "source=claude-config,target=/home/vscode/.claude,type=volume",
+    "source=gh-config,target=/home/vscode/.config/gh,type=volume"
+  ],
+
+  // Claude Code sparar inställningar och inloggning i volymen.
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+
+  "remoteUser": "vscode",
+
+  // Docker skapar volymerna som root. Ge användaren vscode rätt att skriva i dem.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude /home/vscode/.config"
+}
